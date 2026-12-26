@@ -12,9 +12,9 @@ LeafLace は、片面スキャナーで表と裏を別々に読み取った画�
 | Android 8.0 以降 | [LeafLace-android.apk](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-android.apk) |
 | SHA-256 チェックサム | [SHA256SUMS](https://github.com/xinlym/leaflace/releases/download/v1.0.0/SHA256SUMS) |
 
-![LeafLace デスクトップ版でページ番号とスキャン画像のファイル名を確認する画面](docs/desktop.png)
+![LeafLace デスクトップ版の起動画面。表面と裏面の画像は未選択](docs/screens/ja/desktop.png)
 
-<img src="docs/android.png" width="260" alt="LeafLace Android 版のページ順と ZIP 書き出しボタン">
+<img src="docs/screens/ja/android.png" width="260" alt="LeafLace Android 版で表面と裏面の画像を選ぶ前の起動画面">
 
 ## インストールとファイルの確認
 
@@ -33,13 +33,13 @@ LeafLace は、片面スキャナーで表と裏を別々に読み取った画�
 
 デスクトップ版では Tab キーでフォーカスを移動し、スペースキーでチェックを切り替えます。Enter キーでフォーカスのあるボタンを押せます。
 
-表面と裏面を選ぶと、初期設定では裏面が逆順になり、2 ページ目に `scan-10.png` が表示されます。（簡体字中国語の画面）
+表面と裏面を選ぶと、初期設定では裏面が逆順になり、2 ページ目に `scan-10.png` が表示されます。
 
-<img src="docs/step-1.png" width="760" alt="簡体字中国語の画面で、裏面を逆順にしたときの最初の組み合わせは proof-1.png と scan-10.png">
+<img src="docs/screens/ja/step-1.png" width="760" alt="裏面を逆順にしたときの最初の組み合わせは proof-1.png と scan-10.png">
 
-裏面を先頭から順に読み取った場合は、チェックを外します。表面の順序は変わらず、2 ページ目が `scan-1.png` に変わります。（簡体字中国語の画面）
+裏面を先頭から順に読み取った場合は、チェックを外します。表面の順序は変わらず、2 ページ目が `scan-1.png` に変わります。
 
-<img src="docs/step-2.png" width="760" alt="簡体字中国語の画面で、チェックを外した後の最初の組み合わせは proof-1.png と scan-1.png">
+<img src="docs/screens/ja/step-2.png" width="760" alt="チェックを外した後の最初の組み合わせは proof-1.png と scan-1.png">
 
 ### 両面原稿 2 枚を書き出す例
 

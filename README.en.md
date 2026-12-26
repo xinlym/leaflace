@@ -12,9 +12,9 @@ LeafLace pairs front and back images from two passes through a single-sided scan
 | Android 8.0 or later | [LeafLace-android.apk](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-android.apk) |
 | SHA-256 checksums | [SHA256SUMS](https://github.com/xinlym/leaflace/releases/download/v1.0.0/SHA256SUMS) |
 
-![LeafLace desktop preview showing page numbers and scan filenames](docs/desktop.png)
+![LeafLace on desktop before any scans are selected](docs/screens/en/desktop.png)
 
-<img src="docs/android.png" width="260" alt="LeafLace page order and ZIP export controls on Android">
+<img src="docs/screens/en/android.png" width="260" alt="LeafLace on Android at startup, ready to select fronts and backs">
 
 ## Install LeafLace
 
@@ -33,13 +33,13 @@ Compare the SHA-256 hash of your download with the line for that filename in `SH
 
 On desktop, press Tab to move focus, Space to toggle the checkbox and Enter to activate a focused button.
 
-With both batches selected, the default reverse order puts `scan-10.png` on page 2. (Simplified Chinese interface)
+After you choose both batches, **Reverse order of backs** is on by default. Page 2 is `scan-10.png`.
 
-<img src="docs/step-1.png" width="760" alt="Simplified Chinese interface with reversal on, pairing proof-1.png with scan-10.png">
+<img src="docs/screens/en/step-1.png" width="760" alt="With the backs reversed, proof-1.png pairs with scan-10.png">
 
-If you scanned the backs in reading order, clear the checkbox. Page 2 changes to `scan-1.png` and the fronts stay in place. (Simplified Chinese interface)
+If you scanned the backs in reading order, clear the checkbox. Page 2 changes to `scan-1.png` and the fronts stay in place.
 
-<img src="docs/step-2.png" width="760" alt="Simplified Chinese interface with reversal off, pairing proof-1.png with scan-1.png">
+<img src="docs/screens/en/step-2.png" width="760" alt="With reversal off, proof-1.png pairs with scan-1.png">
 
 ### Example with two sheets
 

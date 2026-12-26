@@ -12,9 +12,9 @@
 | Android 8.0 及以上 | [LeafLace-android.apk](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-android.apk) |
 | SHA-256 校验值 | [SHA256SUMS](https://github.com/xinlym/leaflace/releases/download/v1.0.0/SHA256SUMS) |
 
-![LeafLace 桌面版页序预览，按页码列出扫描件文件名](docs/desktop.png)
+![LeafLace 桌面版启动界面，尚未选择正反面扫描件](docs/screens/zh-CN/desktop.png)
 
-<img src="docs/android.png" width="260" alt="LeafLace 安卓版的页序预览和导出 ZIP 按钮">
+<img src="docs/screens/zh-CN/android.png" width="260" alt="LeafLace 安卓版启动界面，等待选择正面和反面图片">
 
 ## 安装与校验
 
@@ -33,13 +33,13 @@
 
 桌面版可用 Tab 切换焦点，按空格键勾选或取消倒序，按回车键操作当前选中的按钮。
 
-选好两批图片后，默认勾选“反面倒序排列”，第 2 页是 `scan-10.png`。（简体中文界面）
+选好两批图片后，默认勾选“反面倒序排列”，第 2 页是 `scan-10.png`。
 
-<img src="docs/step-1.png" width="760" alt="简体中文界面，反面倒序时 proof-1.png 与 scan-10.png 配对">
+<img src="docs/screens/zh-CN/step-1.png" width="760" alt="反面倒序时，proof-1.png 与 scan-10.png 配对">
 
-如果反面原本就是顺序扫描的，取消勾选后再核对。第 2 页变为 `scan-1.png`，正面顺序不变。（简体中文界面）
+如果反面已经按阅读顺序扫描，请取消勾选。第 2 页变为 `scan-1.png`，正面顺序不变。
 
-<img src="docs/step-2.png" width="760" alt="简体中文界面，取消倒序后 proof-1.png 与 scan-1.png 配对">
+<img src="docs/screens/zh-CN/step-2.png" width="760" alt="取消倒序后，proof-1.png 与 scan-1.png 配对">
 
 ### 用两张纸试一次
 
