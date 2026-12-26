@@ -1,6 +1,6 @@
 # LeafLace 1.0.0
 
-[English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+**简体中文** · [English](README.en.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 用单面扫描仪分两次扫完正反面后，LeafLace 会在本地将两批图片配对，按阅读顺序导出为一个 ZIP 压缩包。
 
@@ -32,6 +32,14 @@
 4. 点击**导出 ZIP**，用新文件名保存。看到“ZIP 已保存。”之前，请勿移动原图。
 
 桌面版可用 Tab 切换焦点，按空格键勾选或取消倒序，按回车键操作当前选中的按钮。
+
+选好两批图片后，默认勾选“反面倒序排列”，第 2 页是 `scan-10.png`。（简体中文界面）
+
+<img src="docs/step-1.png" width="760" alt="简体中文界面，反面倒序时 proof-1.png 与 scan-10.png 配对">
+
+如果反面原本就是顺序扫描的，取消勾选后再核对。第 2 页变为 `scan-1.png`，正面顺序不变。（简体中文界面）
+
+<img src="docs/step-2.png" width="760" alt="简体中文界面，取消倒序后 proof-1.png 与 scan-1.png 配对">
 
 ### 用两张纸试一次
 

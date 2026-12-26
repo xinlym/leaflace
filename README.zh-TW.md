@@ -1,6 +1,6 @@
 # LeafLace 1.0.0
 
-[English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md)
+[简体中文](README.md) · [English](README.en.md) · **繁體中文** · [日本語](README.ja.md)
 
 用單面掃描器分兩次掃描正反面後，LeafLace 會在本機將兩批掃描檔配對，依閱讀順序匯出成一個 ZIP 壓縮檔。
 
@@ -32,6 +32,14 @@
 4. 按「匯出 ZIP」，換個新檔名儲存。等畫面顯示「ZIP 已儲存。」後，再移動原始檔。
 
 電腦版可按 Tab 鍵移動焦點，用空白鍵勾選或取消勾選，按 Enter 鍵執行目前焦點所在的按鈕功能。
+
+選好兩批掃描檔後，預設會勾選「反面倒序排列」，第 2 頁是 `scan-10.png`。（簡體中文介面）
+
+<img src="docs/step-1.png" width="760" alt="簡體中文介面，反面倒序時 proof-1.png 配對到 scan-10.png">
+
+如果反面原本就依頁序掃描，請取消勾選。第 2 頁會改成 `scan-1.png`，正面的順序維持不變。（簡體中文介面）
+
+<img src="docs/step-2.png" width="760" alt="簡體中文介面，取消倒序後 proof-1.png 配對到 scan-1.png">
 
 ### 以兩張雙面文件為例
 

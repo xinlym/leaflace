@@ -18,7 +18,7 @@ Compare your download with SHA256SUMS. Extract desktop ZIPs in full. Open LeafLa
 
 Desktop bundles include the Temurin runtime and legal notices. [Eclipse Temurin 17.0.21.1+2 source / 源码](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk-sources_17.0.21.1_2.tar.gz).
 
-Source checks cover the shared engine, Swing in headless mode, language restarts, Android state and manifest, and launcher paths. Android host checks use a substitute for preferences. They do not exercise a device or storage provider. See the [build instructions](README.md#build-and-test-offline) for the separate Xvfb Robot test. AI assisted with implementation, testing and documentation.
+Source checks cover the shared engine, Swing in headless mode, language restarts, Android state and manifest, and launcher paths. Android host checks use a substitute for preferences. They do not exercise a device or storage provider. See the [build instructions](README.en.md#build-and-test-offline) for the separate Xvfb Robot test. AI assisted with implementation, testing and documentation.
 
 ## 中文发布说明
 
