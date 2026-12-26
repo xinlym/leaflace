@@ -1,0 +1,65 @@
+name: Android documentation screenshots
+
+'on':
+  push:
+    branches: [ci/docs-locales]
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    if: github.repository == 'xinlym/leaflace' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create a fresh API 30 device and capture all locales
+        shell: bash
+        run: |
+          export ANDROID_USER_HOME="$HOME/.android" ANDROID_EMULATOR_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          mkdir -p "$ANDROID_AVD_HOME"
+          test -c /dev/kvm
+          sudo chown "$(id -u)" /dev/kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image='system-images;android-30;google_apis;x86_64'
+          "$tools/sdkmanager" platform-tools emulator "$image"
+          avd="$ANDROID_AVD_HOME/locales.avd"
+          echo no | "$tools/avdmanager" create avd -f -p "$avd" -n locales -k "$image" -d pixel_2
+          grep -Eq '^image\.sysdir\.1[[:space:]]*=[[:space:]]*(.*/)?system-images/android-30/google_apis/x86_64/?[[:space:]]*$' "$avd/config.ini"
+          sed -i -E '/^(hw\.lcd\.(width|height|density)|skin\.(name|path))[[:space:]]*=/d' "$avd/config.ini"
+          printf '%s\n' hw.lcd.width=1080 hw.lcd.height=2160 hw.lcd.density=420 skin.name=1080x2160 >> "$avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-30\n' "$avd" > "$ANDROID_AVD_HOME/locales.ini"
+          emulator -list-avds | grep -Fx locales
+          device() { adb -s emulator-5554 "$@"; }
+          emulator -avd locales -port 5554 -accel on -wipe-data -no-snapshot -no-window \
+            -no-audio -no-boot-anim -gpu swiftshader &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..150}; do
+            kill -0 "$pid"
+            if device shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' | grep -x 1; then break; fi
+            sleep 2
+          done
+          device shell getprop sys.boot_completed | tr -d '\r' | grep -x 1
+          device shell wm size 1080x2160
+          device shell wm density 420
+          for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+            device shell settings put global "$setting" 0
+          done
+          device shell svc power stayon true
+          device shell input keyevent KEYCODE_WAKEUP
+          device shell wm dismiss-keyguard
+          sleep 5
+          python3 -B .github/docs-locales.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: android-docs-locales
+          path: shots/
+          if-no-files-found: error
+          retention-days: 1
