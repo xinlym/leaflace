@@ -1,76 +1,119 @@
 # LeafLace 1.0.0
 
-[Windows x64](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-windows-x64.zip) · [macOS Apple silicon](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-macos-arm64.zip) · [macOS Intel](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-macos-x64.zip) · [Android APK](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-android.apk) · [SHA256SUMS](https://github.com/xinlym/leaflace/releases/download/v1.0.0/SHA256SUMS)
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
-Scan one side of a stack, flip it, then scan the other side. LeafLace pairs the two batches offline and saves the pages in reading order in one ZIP. You can check each filename and page number before saving.
+LeafLace pairs front and back images from two passes through a single-sided scanner and saves them offline in one ZIP, in reading order.
 
-![LeafLace desktop page order](docs/desktop.png)
+| Download | File |
+| --- | --- |
+| Windows x64 | [LeafLace-windows-x64.zip](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-windows-x64.zip) |
+| macOS Apple Silicon | [LeafLace-macos-arm64.zip](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-macos-arm64.zip) |
+| macOS Intel | [LeafLace-macos-x64.zip](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-macos-x64.zip) |
+| Android 8.0 or later | [LeafLace-android.apk](https://github.com/xinlym/leaflace/releases/download/v1.0.0/LeafLace-android.apk) |
+| SHA-256 checksums | [SHA256SUMS](https://github.com/xinlym/leaflace/releases/download/v1.0.0/SHA256SUMS) |
+
+![LeafLace desktop preview showing page numbers and scan filenames](docs/desktop.png)
+
+<img src="docs/android.png" width="260" alt="LeafLace page order and ZIP export controls on Android">
+
+## Install LeafLace
+
+Compare the SHA-256 hash of your download with the line for that filename in `SHA256SUMS`. If they differ, stop before installing. On desktop, extract the entire ZIP and keep the files together.
+
+- **Windows x64** — Open `LeafLace.exe`. Windows may warn you because the executable is unsigned.
+- **macOS** — Choose the download for your Mac’s processor and open `LeafLace.app`. The app has an ad hoc signature and has not been notarized by Apple. Gatekeeper may block it.
+- **Android 8.0 or later** — Install the release APK. It targets API 35.
 
 ## Pair your scans
 
-1. Keep the two passes in separate folders. Select **Choose fronts** and select all front images together. Repeat with **Choose backs**. On Android, use local files in Downloads. Touch and hold the first file to start selecting several.
-2. Check **Page order**. Each side sorts by filename with numbers in numeric order. **Reverse order of backs** starts on because turning the stack over often puts the last sheet first. Turn it off if the first back already belongs to the first front.
-3. Check the first and last pairs. Select **Export ZIP**, pick a new name and wait for **ZIP saved**. Leave the source files in place until export finishes. On desktop, Tab moves focus, Space toggles the checkbox and Enter activates a focused button.
+1. Scan all the fronts into one folder. Flip the stack and scan all the backs into another. Keep blank backs so each front has a partner.
+2. Select **Choose fronts** and select the whole first batch at once. Repeat with **Choose backs**. On Android, use local files in Downloads. Touch and hold the first file to start a multiple selection.
+3. Check the first and last pairs in **Page order**. Each batch sorts by filename, with 2 before 10. **Reverse order of backs** is on by default because flipping the stack often puts the last sheet first. Turn it off if the first back in sorted order belongs to the first front.
+4. Select **Export ZIP** and save under a new name. Leave the originals in place until you see **ZIP saved.**
 
-For example, with reversal on, these four files produce two pairs.
+On desktop, press Tab to move focus, Space to toggle the checkbox and Enter to activate a focused button.
 
-| Front | Back | ZIP entries in order |
+### Example with two sheets
+
+With reversal on, the first front pairs with the last back. These four scans produce the following ZIP entries in order.
+
+| Front | Back | Pages in the ZIP |
 | --- | --- | --- |
-| front2.png | back10.jpeg | `0001.png`, `0002.jpg` |
-| front10.png | back2.jpeg | `0003.png`, `0004.jpg` |
+| `front2.png` | `back10.jpeg` | `0001.png`, `0002.jpg` |
+| `front10.png` | `back2.jpeg` | `0003.png`, `0004.jpg` |
 
-<img src="docs/android.png" width="320" alt="LeafLace on Android">
+With reversal off, `front2.png` pairs with `back2.jpeg` instead. JPEG entries use `.jpg` even when the original extension is `.jpeg`.
 
-## Limits and privacy
+## Frequently asked questions
 
-- Select equal, nonempty batches of JPEG or PNG images, up to **500 per side, 100 MiB per file and 2 GiB of input total**. Allow extra free space for ZIP overhead. The app checks extensions, signatures, PNG chunks and CRCs, and JPEG marker structure. It does not decode every pixel, detect blank sides, rotate images, run OCR or create PDFs.
-- Within a batch, names such as `Scan02.JPG` and `scan2.png` tie. Give them distinct numbers and choose again. Sorting compares trimmed stems in lowercase, normalizes Unicode to NFC and compares ASCII digit runs without leading zeros. Names must be at most 1,024 UTF-16 units and free of path separators, control and formatting characters. A file selected twice by the same path or document ID is rejected.
-- Images are checked again while streaming the ZIP. Originals stay untouched. Only sequential names appear in the ZIP directory. **All image bytes survive, including embedded metadata** that may identify people, locations or original files. Review images before sharing. If saving fails, check free space and access, then retry with a fresh name. A document provider may leave a partial file if it refuses cleanup.
-- LeafLace has no network code. Android declares no permissions and uses temporary access granted through the system picker. Choose a local provider that can create a new, empty ZIP and report its size. System pickers may keep recent items. Only the language setting is saved by LeafLace. Closing the app can discard your selection.
-- **Language** defaults to **Auto**. Chinese script takes priority over region. Unsupported languages use English. Switching among English, 简体中文, 繁體中文 and 日本語 keeps the preview and any message. Auto and manual choices persist across restarts.
+**Which scans can I use?**
 
-## Install a release
+Choose equal, nonempty batches of JPEG or PNG files with matching extensions (`.jpg`, `.jpeg` or `.png`). The limits are **500 images per side, 100 MiB per file and 2 GiB total**. Leave extra space for ZIP overhead. LeafLace rejects duplicate paths or document IDs, even across batches.
 
-Check the file against **SHA256SUMS**. Extract the entire desktop ZIP and keep its files together. Desktop distributions include Eclipse Temurin and its full `legal` directory.
+**Why do two different filenames have the same sort order?**
 
-- **Windows x64** — Open `LeafLace.exe`. The executable is unsigned and Windows may warn you.
-- **macOS** — Choose Apple silicon or Intel and open `LeafLace.app`. The app uses an ad hoc signature and is not notarized. Gatekeeper may block it.
-- **Android 8.0 or later** — Install the release APK. The app targets API 35.
+Within one batch, `Scan02.JPG` and `scan2.png` tie. Give them distinct numbers and select the batch again. LeafLace drops the extension, trims the stem, converts it to lowercase and normalizes it to Unicode NFC. It compares runs of ASCII digits numerically, ignoring leading zeros. The stem must be nonempty. The full filename is limited to 1,024 UTF-16 code units and cannot contain path separators, control or formatting characters, or line or paragraph separators.
 
-[Eclipse Temurin 17.0.21.1+2 source / 源码](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk-sources_17.0.21.1_2.tar.gz). AI assisted with development, testing and documentation.
+**Does the preview check the page contents?**
+
+Check the images yourself. The preview lists filenames and page numbers. LeafLace checks file signatures, PNG chunks and CRCs, and JPEG marker structure without decoding every pixel. It does not detect blank pages, rotate images, perform OCR or create PDFs.
+
+**What if the ZIP fails to save?**
+
+Check free space and write access, then retry with a new filename. Reselect any scans that can no longer be read. On Android, choose a local storage provider that can create an empty `.zip` file and report its size. If the provider refuses cleanup, an incomplete file may remain.
+
+**How do I change the language?**
+
+**Language** defaults to **Auto**. For Chinese, the system script takes priority over the region. Unsupported languages fall back to English. Switching between English, Simplified Chinese, Traditional Chinese and Japanese keeps the preview and current message. Both automatic and manual settings persist across restarts.
+
+## Data and privacy
+
+LeafLace has no networking code. Android declares no permissions and uses temporary access from the system file picker. The picker may keep a list of recent files. LeafLace saves only the language setting, so you may need to select your scans again after closing the app.
+
+During export, LeafLace rereads and checks the scans as it streams them into the ZIP. It leaves the originals untouched and uses only page numbers and extensions for entry names. **The image bytes are unchanged, including embedded metadata that may reveal identities, locations or original filenames.** Review the images and their metadata before sharing.
 
 ## Build and test offline
 
-Use Bash, JDK 21, Go, fonts including CJK, and the Android SDK with platform 36 and build tools 36.0.0. Put Java and Go on PATH and set ANDROID_HOME. Run `./build.sh` and set `out` to the directory printed on its final line. The build runs engine, localization, fixture, headless Swing, restart, Android host and launcher tests. It produces a Java 8-compatible JAR, three launchers and an aligned **unsigned** APK under TMPDIR. Packaging, runtime bundling and signing are separate. For macOS, stage the JAR and runtime in `Contents/Resources`, the launcher in `Contents/MacOS` and the plist in `Contents`. Run `macos/link-resources.sh LeafLace.app` before signing.
+<details>
+<summary>Build requirements, sample scans, desktop tests and macOS packaging</summary>
+
+Use Bash, JDK 21, Go, fonts covering Chinese, Japanese and Korean, and the Android SDK with platform 36 and build tools 36.0.0. Put Java and Go on `PATH` and set `ANDROID_HOME` to the SDK directory. Run this command from the repository root.
+
+```sh
+./build.sh
+```
+
+The script runs engine, localization, fixture, headless Swing, restart, Android host and launcher tests. Android checks cover state and the manifest, using a stand-in for preferences. They do not exercise a device or its storage provider.
+
+The final line prints the output directory under `TMPDIR` (default `/tmp`). Set the shell variable `out` to that path. The directory contains a Java 8-compatible JAR, three launchers and an aligned **unsigned** APK.
+
+Run the desktop app with the first command below. The second creates `fronts` and `backs` under `$out/samples`. Try them on desktop or copy both folders into an Android emulator’s Downloads. With reversal on, the 12 pages should show one through twelve horizontal lines in order.
 
 ```sh
 java -jar "$out/LeafLace.jar"
 java -cp "$out/tests" leaflace.Fixtures "$out/samples"
+```
+
+For the separate Robot test, use a graphical JDK, Xvfb and xauth in an isolated session. The test uses that display’s clipboard, operates the desktop controls, tests export and saves `desktop-empty.png` and `desktop.png` in `$out/screenshots`.
+
+```sh
 xvfb-run -a -s '-screen 0 1280x900x24' ./test-xvfb.sh "$out"
 ```
 
-The fixture command creates `fronts` and `backs` for either picker. Copy both folders into an Android emulator’s Downloads to try them there. For the Robot test, use a graphical JDK, Xvfb and xauth in an isolated session. It uses that display’s clipboard, operates the actual desktop controls and saves `desktop-empty.png` and `desktop.png` under `screenshots`. With a private DISPLAY already set, `RUN_ROBOT=1 ./build.sh` includes it in the build.
+With a private `DISPLAY` already set, run `RUN_ROBOT=1 ./build.sh` to include the Robot test in the build.
 
-## 中文
+Packaging, bundling the runtime and signing are separate steps. For macOS, put `LeafLace.jar` and `runtime` in `LeafLace.app/Contents/Resources`, the launcher in `Contents/MacOS` and `Info.plist` in `Contents`. Before signing, run the following command.
 
-LeafLace 将单面扫描仪分两次扫出的正反面图片离线配对，按阅读顺序导出一个 ZIP。下载链接和校验文件见页首。
+```sh
+macos/link-resources.sh LeafLace.app
+```
 
-1. 将两批图片分开放好。点**选择正面**，一次选中所有正面，再点**选择反面**选中所有反面。Android 可在“下载”中长按第一个文件后多选。
-2. 核对**页序预览**。文件名中的数字按数值排序，2 在 10 前面。翻转整叠纸后通常先扫到最后一张，所以默认开启**反面倒序排列**。若第一张反面已对应第一张正面，请关闭倒序。
-3. 例如上表中，正面 front2.png 配反面 back10.jpeg，依次导出为 0001.png、0002.jpg。核对首尾后，点**导出 ZIP**，用新文件名保存。出现“ZIP 已保存”前请勿移动原图。桌面端可用 Tab 切换焦点、空格切换倒序、回车操作按钮。
+</details>
 
-**限制与隐私**
+## Licensing and runtime source
 
-- 只接受扩展名与内容相符的 JPEG、PNG。两面数量相同且均不能为空，每面最多 500 张，每张最多 100 MiB，总计不超过 2 GiB。请为 ZIP 结构预留额外空间。程序检查文件结构、PNG 校验码和 JPEG 标记，不逐像素解码，也不自动识别空白页、旋转、识别文字或生成 PDF。
-- 同一批内忽略扩展名、主文件名首尾空格、大小写和数字前导零，采用 Unicode NFC 规范化。若 Scan02.JPG 与 scan2.png 排序相同，请改名后重选。文件名最长 1,024 个 UTF-16 单元，不能包含路径分隔符、控制符或格式字符。请勿重复选择同一文件。
-- 导出时重新检查并分块读取，不改动原件。ZIP 目录只含连续页码和扩展名。**图片字节完整保留，内嵌元数据可能包含位置、身份或原文件名**，分享前请检查。保存失败时可检查剩余空间，另选新名称重试。若文件提供方拒绝清理，可能留下不完整的文件。
-- 应用不联网，Android 不声明权限，仅临时访问系统选择器授权的文件。请选择能新建空 ZIP 并报告文件大小的本地存储位置。系统选择器可能保留最近记录。应用只保存语言选项，退出后可能需要重新选图。
-- **语言**默认自动跟随系统，中文优先参考文字体系，其次参考地区。未支持的语言回退到英文。手动切换英文、简体中文、繁體中文或日语会保留预览和提示，自动及手动选择均会在重启后生效。
+This release does not specify a separate license for the LeafLace source code. Desktop packages include Eclipse Temurin and its full `legal` directory with runtime licenses and notices. [Download the Eclipse Temurin 17.0.21.1+2 source](https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk-sources_17.0.21.1_2.tar.gz).
 
-**安装与构建**
+AI assisted with development, testing and documentation.
 
-核对 SHA256SUMS 后完整解压桌面包，保留随附的 Temurin 17.0.21.1+2 运行时和 legal 目录，源码链接见上方。Windows x64 双击 LeafLace.exe，未签名可能触发警告。macOS 按芯片选择版本，打开 LeafLace.app。应用仅做本地临时签名，未经 Apple 公证，系统可能拦截。Android 8.0 及以上可安装发布版 APK，目标 API 为 35。
-
-离线构建需要 Bash、JDK 21、Go、中日韩字体、Android SDK 36 和构建工具 36.0.0。配置 PATH 与 ANDROID_HOME 后运行 `./build.sh`，最后一行是临时输出目录。上方命令可启动桌面程序、生成两端通用样本，在隔离的 Xvfb 中运行实际控件与导出测试并截图。构建产物中的 APK 未签名，运行时打包和签名需另行完成。AI 协助了开发、测试和文档编写。
-
-<p align="center"><img src="docs/support.png" width="480" alt="微信或支付宝自愿打赏"><br><a href="https://paypal.me/xinlym">Support via PayPal · 自愿打赏</a></p>
+<p align="center"><img src="docs/support.png" width="480" alt="Optional donations via WeChat Pay or Alipay"><br><a href="https://paypal.me/xinlym">Make a voluntary donation via PayPal</a></p>
