@@ -32,7 +32,7 @@ jobs:
           echo no | "$tools/avdmanager" create avd -f -p "$avd" -n locales -k "$image" -d pixel_2
           grep -Eq '^image\.sysdir\.1[[:space:]]*=[[:space:]]*(.*/)?system-images/android-30/google_apis/x86_64/?[[:space:]]*$' "$avd/config.ini"
           sed -i -E '/^(hw\.lcd\.(width|height|density)|skin\.(name|path))[[:space:]]*=/d' "$avd/config.ini"
-          printf '%s\n' hw.lcd.width=1080 hw.lcd.height=2160 hw.lcd.density=420 skin.name=1080x2160 >> "$avd/config.ini"
+          printf '%s\n' hw.lcd.width=1080 hw.lcd.height=2160 hw.lcd.density=360 skin.name=1080x2160 >> "$avd/config.ini"
           printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-30\n' "$avd" > "$ANDROID_AVD_HOME/locales.ini"
           emulator -list-avds | grep -Fx locales
           device() { adb -s emulator-5554 "$@"; }
@@ -47,7 +47,7 @@ jobs:
           done
           device shell getprop sys.boot_completed | tr -d '\r' | grep -x 1
           device shell wm size 1080x2160
-          device shell wm density 420
+          device shell wm density 360
           for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
             device shell settings put global "$setting" 0
           done
